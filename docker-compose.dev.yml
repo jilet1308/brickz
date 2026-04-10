@@ -1,0 +1,59 @@
+services:
+  config:
+    build:
+      context: .
+      dockerfile: config/Dockerfile
+    container_name: brickz-config
+    ports:
+      - "9011:9011"
+    environment:
+      SERVER_PORT: 9011
+      SPRING_PROFILES_ACTIVE: native
+      CONFIG_SERVER_SEARCH_LOCATIONS: file:/config-repo
+    volumes:
+      - ./config-repo:/config-repo:ro
+    restart: unless-stopped
+    networks:
+      - local-dev
+
+  # Local dependencies for IntelliJ "Gateway Server (dev)" run configuration.
+  postgres:
+    image: postgres:18
+    container_name: brickz-postgres
+    ports:
+      - "9000:5432"
+    environment:
+      POSTGRES_DB: brickz-db
+      POSTGRES_USER: brickz
+      POSTGRES_PASSWORD: brickz
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    restart: unless-stopped
+    networks:
+      - local-dev
+
+  redis:
+    image: redis:8
+    container_name: brickz-redis
+    ports:
+      - "9001:6379"
+    restart: unless-stopped
+    networks:
+      - local-dev
+
+  mailpit:
+    image: axllent/mailpit:v1.28
+    container_name: brickz-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
+    networks:
+      - local-dev
+
+volumes:
+  postgres_data:
+
+networks:
+  local-dev:
+

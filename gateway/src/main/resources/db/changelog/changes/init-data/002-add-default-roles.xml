@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-add-default-role-user" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="T_ROLE"/>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM T_ROLE WHERE NAME = 'STANDARD_USER'
+                </sqlCheck>
+            </and>
+        </preConditions>
+
+        <insert tableName="T_ROLE">
+            <column name="DB_ID" value="01HV6NQ5R3N8Y7P4T2K9M6W1ZX"/>
+            <column name="ID" value="01HV6NQ5R3N8Y7P4T2K9M6W1ZY"/>
+            <column name="NAME" value="STANDARD_USER"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-add-default-role-admin" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="T_ROLE"/>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM T_ROLE WHERE NAME = 'ADMIN'
+                </sqlCheck>
+            </and>
+        </preConditions>
+
+        <insert tableName="T_ROLE">
+            <column name="DB_ID" value="01HV6NQ5R3N8Y7P4T2K9M6W1ZZ"/>
+            <column name="ID" value="01HV6NQ5R3N8Y7P4T2K9M6W200"/>
+            <column name="NAME" value="ADMIN"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

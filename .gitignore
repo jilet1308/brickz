@@ -1,0 +1,59 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/**
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Local env / secrets ###
+.env
+.env.*
+!.env.example
+gateway/src/main/resources/certs/*.p12
+gateway/src/main/resources/certs/*.crt
+
+### TODOS
+obligations.md
+suggestions.md
+
+### Configurations
+**/config-repo/**
+
+### Builders, is a todo, will later be added once secrets are fixed
+compose-prod-debug.sh
+compose.sh
+

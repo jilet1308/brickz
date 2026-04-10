@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Gateway Server (dev)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.jilet.brickz.gateway.GatewayApplication" />
+    <module name="gateway" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/gateway" />
+    <envs>
+      <env name="SPRING_PROFILES_ACTIVE" value="dev" />
+      <env name="SERVER_PORT" value="9009" />
+      <env name="SPRING_CONFIG_IMPORT" value="configserver:http://localhost:9011" />
+      <env name="SPRING_DATASOURCE_URL" value="jdbc:postgresql://localhost:9000/brickz-db?sslmode=disable" />
+      <env name="SPRING_DATASOURCE_USERNAME" value="brickz" />
+      <env name="SPRING_DATASOURCE_PASSWORD" value="brickz" />
+      <env name="SPRING_DATA_REDIS_HOST" value="localhost" />
+      <env name="SPRING_DATA_REDIS_PORT" value="9001" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
+

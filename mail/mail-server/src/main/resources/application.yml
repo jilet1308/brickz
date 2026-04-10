@@ -1,0 +1,17 @@
+spring:
+  main:
+    banner-mode: off
+  application:
+    name: "${SPRING_APPLICATION_NAME:mail-server}"
+  config:
+    import: "${SPRING_CONFIG_IMPORT:configserver:http://localhost:9011}"
+
+server:
+  port: "${SERVER_PORT:9010}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+

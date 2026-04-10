@@ -1,0 +1,88 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: brickz-nginx
+    depends_on:
+      - gateway
+    ports:
+      - "${NGINX_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    networks:
+      - edge
+      - internal
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: brickz-gateway
+    depends_on:
+      - config
+      - postgres
+      - redis
+    environment:
+      SERVER_PORT: 9009
+      SPRING_CONFIG_IMPORT: configserver:http://config:9011
+      SERVER_SSL_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/brickz-db?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-brickz}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-brickz}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      BRICKZ_ALLOWED_ORIGINS: ${BRICKZ_ALLOWED_ORIGINS:-http://localhost:${NGINX_HTTP_PORT:-8080}}
+      JWT_ACTIVE_KID: ${JWT_ACTIVE_KID}
+      JWT_KEYS: ${JWT_KEYS}
+      JWT_ACCESS_TOKEN_EXPIRATION_MS: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:-900000}
+      JWT_REFRESH_TOKEN_EXPIRATION_MS: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:-1209600000}
+      JWT_ISSUER: ${JWT_ISSUER:-gateway-service}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-brickz-api}
+      JWT_ALLOWED_CLOCK_SKEW_MS: ${JWT_ALLOWED_CLOCK_SKEW_MS:-60000}
+    restart: unless-stopped
+    networks:
+      - internal
+
+  config:
+    build:
+      context: .
+      dockerfile: config/Dockerfile
+    container_name: brickz-config
+    environment:
+      SERVER_PORT: 9011
+      SPRING_PROFILES_ACTIVE: native
+      CONFIG_SERVER_SEARCH_LOCATIONS: file:/config-repo
+    volumes:
+      - ./config-repo:/config-repo:ro
+    restart: unless-stopped
+    networks:
+      - internal
+
+  postgres:
+    image: postgres:18
+    container_name: brickz-postgres
+    environment:
+      POSTGRES_DB: brickz-db
+      POSTGRES_USER: brickz
+      POSTGRES_PASSWORD: brickz
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    restart: unless-stopped
+    networks:
+      - internal
+
+  redis:
+    image: redis:8
+    container_name: brickz-redis
+    restart: unless-stopped
+    networks:
+      - internal
+
+volumes:
+  postgres_data:
+
+networks:
+  edge:
+  internal:
+    internal: true
+

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-t-authority" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="T_AUTHORITY"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="T_AUTHORITY">
+            <column name="DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_T_AUTHORITY"/>
+            </column>
+            <column name="AUTHORITY" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_AUTHORITY_AUTHORITY"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="002-create-t-role" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="T_ROLE"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="T_ROLE">
+            <column name="DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_T_ROLE"/>
+            </column>
+            <column name="ID" type="VARCHAR(26)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_ROLE_ID"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_ROLE_NAME"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="003-create-t-account" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="T_ACCOUNT"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="T_ACCOUNT">
+            <column name="DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_T_ACCOUNT"/>
+            </column>
+            <column name="ID" type="VARCHAR(26)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_ACCOUNT_ID"/>
+            </column>
+            <column name="USERNAME" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_ACCOUNT_USERNAME"/>
+            </column>
+            <column name="PASSWORD" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NICKNAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="MAIL_ADDRESS" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_T_ACCOUNT_MAIL_ADDRESS"/>
+            </column>
+            <column name="PHONE_NUMBER" type="VARCHAR(32)">
+                <constraints unique="true" uniqueConstraintName="UK_T_ACCOUNT_PHONE_NUMBER"/>
+            </column>
+            <column name="EXPIRED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="LOCKED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ENABLED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DELETED" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="004-create-jt-role-authority" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="JT_ROLE_AUTHORITY"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="JT_ROLE_AUTHORITY">
+            <column name="ROLE_DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="AUTHORITY_DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="JT_ROLE_AUTHORITY"
+                             columnNames="ROLE_DB_ID, AUTHORITY_DB_ID"
+                             constraintName="UK_JT_ROLE_AUTHORITY_ROLE_AUTH"/>
+
+        <addForeignKeyConstraint baseTableName="JT_ROLE_AUTHORITY"
+                                 baseColumnNames="ROLE_DB_ID"
+                                 referencedTableName="T_ROLE"
+                                 referencedColumnNames="DB_ID"
+                                 constraintName="FK_JT_ROLE_AUTHORITY_ROLE"/>
+
+        <addForeignKeyConstraint baseTableName="JT_ROLE_AUTHORITY"
+                                 baseColumnNames="AUTHORITY_DB_ID"
+                                 referencedTableName="T_AUTHORITY"
+                                 referencedColumnNames="DB_ID"
+                                 constraintName="FK_JT_ROLE_AUTHORITY_AUTHORITY"/>
+    </changeSet>
+
+    <changeSet id="005-create-jt-account-role" author="jilet1308">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="JT_ACCOUNT_ROLE"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="JT_ACCOUNT_ROLE">
+            <column name="ACCOUNT_DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ROLE_DB_ID" type="VARCHAR(26)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="JT_ACCOUNT_ROLE"
+                             columnNames="ACCOUNT_DB_ID, ROLE_DB_ID"
+                             constraintName="UK_JT_ACCOUNT_ROLE_ACCOUNT_ROLE"/>
+
+        <addForeignKeyConstraint baseTableName="JT_ACCOUNT_ROLE"
+                                 baseColumnNames="ACCOUNT_DB_ID"
+                                 referencedTableName="T_ACCOUNT"
+                                 referencedColumnNames="DB_ID"
+                                 constraintName="FK_JT_ACCOUNT_ROLE_ACCOUNT"/>
+
+        <addForeignKeyConstraint baseTableName="JT_ACCOUNT_ROLE"
+                                 baseColumnNames="ROLE_DB_ID"
+                                 referencedTableName="T_ROLE"
+                                 referencedColumnNames="DB_ID"
+                                 constraintName="FK_JT_ACCOUNT_ROLE_ROLE"/>
+    </changeSet>
+
+</databaseChangeLog>
+

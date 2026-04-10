@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Brickz Backend (dev)" type="CompoundRunConfigurationType" factoryName="Compound">
+    <toRun name="Config Server (dev)" type="Application" />
+    <toRun name="Gateway Server (dev)" type="Application" />
+    <toRun name="Mail Server (dev)" type="Application" />
+    <method v="2" />
+  </configuration>
+</component>
+
